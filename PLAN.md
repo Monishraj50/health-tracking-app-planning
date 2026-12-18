@@ -1,6 +1,6 @@
 # Plan: Health & Lifestyle Companion — Product Plan + Clickable Prototype
 
-Working name: **Vitalis** (placeholder, easy to rename)
+Working name: **Kinpulse** (chosen from Kinpulse, which is already used by several health apps and a Bangalore company; Kinpulse showed no match in web searches. Trademark and domain checks are still to do)
 
 ## Context
 You want a health & lifestyle app, a mobile web app first and native apps later, where a patient:
@@ -74,7 +74,7 @@ Similar apps exist, but each covers only part of this idea:
 - **ABHA health-record apps:** Eka Care, ABHA app, Aarogya Setu 2.0, Ambula
 - **Condition coaching (mostly diabetes, paid):** Sugar.fit, Fitterfly, BeatO, HealthifyMe, Ultrahuman
 
-**How Vitalis stands out:** one app that connects reports → daily suggestions → reminders → exercise; a personalised research feed (no competitor found); not limited to one condition; family-first; WhatsApp and local languages; ABHA from day one. Must comply with the **DPDP Act** from launch.
+**How Kinpulse stands out:** one app that connects reports → daily suggestions → reminders → exercise; a personalised research feed (no competitor found); not limited to one condition; family-first; WhatsApp and local languages; ABHA from day one. Must comply with the **DPDP Act** from launch.
 
 ### Trust
 - Every suggestion explains its reason ("Because: LDL 128 mg/dL")
@@ -173,7 +173,7 @@ Similar apps exist, but each covers only part of this idea:
 
 ---
 
-## Part B — Prototype (built — v3)
+## Part B — Prototype (built — v4)
 
 Live link: https://claude.ai/artifact/QCaweN7ih9wPrenYtLjZb7
 
@@ -187,6 +187,27 @@ Live link: https://claude.ai/artifact/QCaweN7ih9wPrenYtLjZb7
 - *Prescription photo → reminders:* scan animation, medicine cards with dose/time/duration, clash note (iron vs thyroid tablet), one tap creates reminders + refill date
 - *Daily "I'm okay" check-in:* WhatsApp-style chat (sent 8 am → waiting → no reply by 10 am → retry → alert with call button); try "reply 1" or "reply 2 – need help"
 - *"My health year" story:* 6 full-screen slides with auto-advance, tap left/right, hold to pause; before/after share card for any improved result
+
+**Added in v4: design pass using Unslop, Hallmark, Hairline and Astryx**
+
+Direction (written first, as Unslop asks):
+- *Product:* a family health companion that reads reports and prescriptions, tracks results, reminds about medicines and checks on parents.
+- *Character:* calm, exact, warm.
+- *World:* lab printouts and pharmacy labels, so paper and ink on a warm neutral ramp, with one teal accent.
+- *Moments (one per screen):* body map and trend chart, the prescription result, the health-year story, the loupe on the Reports screen.
+- *Signature:* the pulse line from the logo, used as the status mark on the daily check-in.
+
+What changed:
+- Warm neutral surfaces, one teal accent, red only for out-of-range values and emergencies; no gradients, glows, blobs or colour-wash cards
+- Figtree at weights 400 to 600; no tracked capitals; sentence case; tabular figures
+- 4 px spacing, radius by size (chips 10, cards 16, sheets 20); hairline borders instead of shadows
+- Motion trimmed to what explains something: one easing curve, no bounce, no looping decoration (only live progress: scanning, breathing, typing); confetti removed from taps
+- Copy: no greeting headline (the Today title names the day), no exclamation marks, no dot-joined meta strings, no sparkle icons
+- Health-year story: teal, ink and paper slides instead of five colours
+- Hairline: the `loupe` figure on the Reports upload card (explains "we read your report"), bundled alone at about 17 KB
+- Not used: Astryx needs a React and StyleX build, so it stays for the real product (its idea of theming through CSS variables is already used here); the 21st.dev MCP could not be reached from this environment
+
+Credits: Unslop by Damir Sokolovsky (CC BY 4.0), Hallmark by Together AI, Hairline by Lucas Markes (MIT, bundled in `index.html`), Astryx by Meta.
 
 A **single-file, mobile-first clickable prototype** (HTML + CSS + vanilla JS, no build step) so you can open it instantly on your phone. Mock data for a sample patient (e.g. pre-diabetic, high LDL, low Vit D, on Metformin + Atorvastatin). Data entered during the demo persists in `localStorage`.
 
